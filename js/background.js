@@ -2,31 +2,29 @@
 'use strict';
 
 var bookmarkData;
-
 var badgeType;
 
-$(document).ready(function() {
-	
-	// register refreshTree listeners
-	chrome.bookmarks.onCreated.addListener(refreshTree);
-	chrome.bookmarks.onRemoved.addListener(refreshTree);
-	chrome.bookmarks.onChanged.addListener(refreshTree);
-	//chrome.bookmarks.onMoved.addListener(refreshTree);
-	//chrome.bookmarks.onChildrenReordered.addListener(refreshTree);
-	chrome.bookmarks.onImportEnded.addListener(refreshTree);
-	refreshTree();
-	
-	chrome.tabs.onUpdated.addListener(updateBadgeText);
-	
-	chrome.storage.onChanged.addListener(updateBadgeTextType);
-	updateBadgeTextType();
-	
-	chrome.tabs.onActivated.addListener(function(activeInfo) {
-		chrome.tabs.get(activeInfo.tabId, function(tab){
-			updateBadgeText(undefined, undefined, tab);
-		});
-	}); 
+// Register listeners directly (no DOM needed)
+chrome.bookmarks.onCreated.addListener(refreshTree);
+chrome.bookmarks.onRemoved.addListener(refreshTree);
+chrome.bookmarks.onChanged.addListener(refreshTree);
+//chrome.bookmarks.onMoved.addListener(refreshTree);
+//chrome.bookmarks.onChildrenReordered.addListener(refreshTree);
+chrome.bookmarks.onImportEnded.addListener(refreshTree);
+
+chrome.tabs.onUpdated.addListener(updateBadgeText);
+
+chrome.storage.onChanged.addListener(updateBadgeTextType);
+
+chrome.tabs.onActivated.addListener(function(activeInfo) {
+	chrome.tabs.get(activeInfo.tabId, function(tab){
+		updateBadgeText(undefined, undefined, tab);
+	});
 });
+
+// Initial calls
+refreshTree();
+updateBadgeTextType();
 
 function refreshTree() {
 	chrome.bookmarks.search({}, function(results) {
@@ -126,5 +124,5 @@ function setBadgeText(count) {
 	if(count > 999999) {
 		count = parseInt(count / 1000000) + "m";
 	}
-	chrome.browserAction.setBadgeText({text: count.toString()});
+	chrome.action.setBadgeText({text: count.toString()});
 }

@@ -643,7 +643,7 @@ function createListItem(parameter) {
 	} else {
 		//var faviconURL = "https://www.google.com/s2/favicons?domain=" + item.url;
 		//var faviconURL = "chrome://favicon/" + item.url;
-		$img = '<img src="chrome://favicon/' + item.url + '" class="result-icon">';
+		$img = '<img src="https://www.google.com/s2/favicons?domain=' + new URL(item.url).hostname + '" class="result-icon">';
 	}
 	
 	// var $div = $('<div>').append($b).append($q);
